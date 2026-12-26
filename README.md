@@ -11,7 +11,7 @@ pnpm dev
 
 ## Updating the kit count
 
-Change `kitsDelivered` in `src/lib/site.ts`. The home page, descriptions and share card all read it.
+Change `kitsDelivered` in `src/lib/site.ts`. The home page, About page, descriptions, share card and `/llms.txt` (a summary for AI assistants) all read it.
 
 ## Writing a blog post
 

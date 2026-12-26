@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getPosts } from "@/lib/posts";
-import { ctaHref, ctaText } from "@/lib/site";
+import { ctaHref, ctaText, linkedInPage } from "@/lib/site";
 
 const linkStyle =
   "-my-2.5 inline-block py-2.5 underline decoration-foreground/40 decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
@@ -32,17 +32,23 @@ export function Footer() {
         </a>
       </section>
 
-      <footer className="flex items-baseline justify-between gap-6 border-t border-line px-4 py-8 sm:px-8 lg:px-12">
+      <footer className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4 border-t border-line px-4 py-8 sm:px-8 lg:px-12">
         <p className="font-semibold tracking-tight">Unwritten</p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           {hasPosts && (
             <Link className={linkStyle} href="/blog">
               Blog
             </Link>
           )}
+          <Link className={linkStyle} href="/about">
+            About
+          </Link>
+          <Link className={linkStyle} href="/help">
+            How to help
+          </Link>
           <a
             className={linkStyle}
-            href="https://www.linkedin.com/company/unwrittencare"
+            href={linkedInPage}
             target="_blank"
             rel="noreferrer"
           >

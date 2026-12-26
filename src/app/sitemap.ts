@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: siteUrl },
+    { url: `${siteUrl}/about` },
+    { url: `${siteUrl}/help` },
     ...(posts.length > 0
       ? [
           { url: `${siteUrl}/blog`, lastModified: posts[0].date },

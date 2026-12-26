@@ -9,6 +9,20 @@ export const ctaText = "Good things happen when we come together";
 // Goes to Naol's LinkedIn for now, so people can send a message.
 export const ctaHref = "https://www.linkedin.com/in/naol-basaye/";
 
+export const linkedInPage = "https://www.linkedin.com/company/unwrittencare";
+
+export const leads = [
+  { name: "Naol Basaye", href: "https://www.linkedin.com/in/naol-basaye/" },
+  {
+    name: "Abigiya E. Debela",
+    href: "https://www.linkedin.com/in/abigiya-e-debela/",
+  },
+  {
+    name: "Bezawit Mesfin",
+    href: "https://www.linkedin.com/in/bezawit-mesfin-kassa/",
+  },
+];
+
 export const tagline =
   "We fund school-supply essentials—so every student can take part";
 

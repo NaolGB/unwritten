@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { InfinitySign } from "@/components/infinity-sign";
+import { JsonLd } from "@/components/json-ld";
 import { Reveal, Words } from "@/components/reveal";
 import { SongPlayer } from "@/components/song-player";
 import { SupplyField } from "@/components/supply-field";
@@ -11,20 +12,11 @@ import {
   ctaText,
   kitsDelivered,
   kitsLabel,
+  leads,
+  linkedInPage,
+  siteUrl,
   tagline,
 } from "@/lib/site";
-
-const leads = [
-  { name: "Naol Basaye", href: "https://www.linkedin.com/in/naol-basaye/" },
-  {
-    name: "Abigiya E. Debela",
-    href: "https://www.linkedin.com/in/abigiya-e-debela/",
-  },
-  {
-    name: "Bezawit Mesfin",
-    href: "https://www.linkedin.com/in/bezawit-mesfin-kassa/",
-  },
-];
 
 const supporters = [
   "Abigiya E. Debela",
@@ -91,6 +83,16 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "Organization",
+          name: "Unwritten",
+          url: siteUrl,
+          description: tagline,
+          foundingDate: "2015",
+          sameAs: [linkedInPage],
+        }}
+      />
       <div className={`relative flex min-h-svh flex-col ${gutter}`}>
         <SupplyField />
 
@@ -105,6 +107,19 @@ export default async function Home() {
                 Blog
               </Link>
             )}
+            {/* On phones these are in the footer, where there is room. */}
+            <Link
+              href="/about"
+              className="-my-3 hidden py-3 text-sm sm:text-base md:inline-block"
+            >
+              About
+            </Link>
+            <Link
+              href="/help"
+              className="-my-3 hidden py-3 text-sm sm:text-base md:inline-block"
+            >
+              How to help
+            </Link>
           </div>
           <p className="text-right text-sm sm:text-base">
             <span className="block sm:inline">

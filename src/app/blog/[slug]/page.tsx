@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { formatDate, getPost, getPosts } from "@/lib/posts";
+import { siteUrl } from "@/lib/site";
 
 // Posts are prerendered, so there is no loading state to stream in first.
 export const instant = false;
@@ -44,6 +46,17 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.description,
+          datePublished: post.date,
+          url: `${siteUrl}/blog/${post.slug}`,
+          image: post.cover ? `${siteUrl}${post.cover}` : undefined,
+          author: { "@type": "Organization", name: "Unwritten", url: siteUrl },
+        }}
+      />
       <h1 className="max-w-5xl text-[clamp(2.25rem,6vw,5rem)] leading-[1.02] font-medium tracking-[-0.055em]">
         {post.title}
       </h1>
